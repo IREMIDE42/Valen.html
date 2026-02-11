@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ugochi ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+background:#0b0b0b;
+color:white;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+/* Soft glow */
+body::before{
+content:"";
+position:absolute;
+width:600px;
+height:600px;
+background:radial-gradient(circle,#ff4d6d20,transparent);
+animation:float 7s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-50px);}
+}
+
+/* Pages */
+.page{
+position:absolute;
+opacity:0;
+transform:translateY(30px);
+transition:0.7s ease;
+width:90%;
+max-width:650px;
+}
+
+.page.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Animated name */
+.name span{
+display:inline-block;
+font-size:3rem;
+letter-spacing:8px;
+opacity:0;
+transform:translateY(40px);
+animation:reveal 0.6s forwards;
+}
+
+@keyframes reveal{
+to{opacity:1;transform:translateY(0);}
+}
+
+p{
+color:#bbb;
+font-size:1.15rem;
+line-height:1.8;
+margin-top:22px;
+}
+
+button{
+margin-top:40px;
+padding:14px 34px;
+background:none;
+border:1px solid #ff4d6d;
+color:#ff4d6d;
+font-size:15px;
+letter-spacing:2px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff4d6d;
+color:white;
+}
+
+.signature{
+margin-top:60px;
+color:#777;
+letter-spacing:4px;
+font-size:1.1rem;
+}
+
+/* Start screen (needed for music on phones) */
+.start{
+position:fixed;
+inset:0;
+background:#0b0b0b;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:10;
+cursor:pointer;
+}
+
+.start h2{
+color:#ff4d6d;
+letter-spacing:3px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="start" onclick="startExperience()">
+<h2>Tap to Open ❤️</h2>
+<p style="color:#666;margin-top:10px;">I made this for you.</p>
+</div>
+
+<div class="page">
+<div class="name" id="animatedName"></div>
+<p>
+I know I can't show up at your door today.<br>
+I can't hold your hand.<br>
+I can't take you out.
+</p>
+<button onclick="next()">Continue</button>
+</div>
+
+<div class="page">
+<p>
+But distance doesn't stop effort.<br>
+And it definitely doesn't stop how I feel about you.<br><br>
+So I made this… because you matter to me.
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="page">
+<p>
+Every call.<br>
+Every message.<br>
+Every little moment.<br><br>
+It may look small,<br>
+but to me, it's everything.
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="page">
+<p>
+Long distance isn't easy.<br>
+But somehow,<br>
+you make it feel worth it.<br><br>
+Worth the wait.<br>
+Worth the patience.
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="page">
+<p>
+This isn't just a Valentine message.<br><br>
+It's a reminder that even miles away,<br>
+you're still someone I choose.
+</p>
+<button onclick="next()">Finish</button>
+</div>
+
+<div class="page">
+<h1 style="color:#ff4d6d;">Happy Valentine’s Day ❤️</h1>
+<p>No matter the distance… I'm still here.</p>
+<div class="signature">Yours Sincerely,<br>Mide</div>
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const pages = document.querySelectorAll(".page");
+let current = 0;
+
+pages[current].classList.add("active");
+
+function next(){
+pages[current].classList.remove("active");
+current++;
+if(current < pages.length){
+pages[current].classList.add("active");
+}
+}
+
+/* Animate UGOCHI */
+const name="UGOCHI";
+const container=document.getElementById("animatedName");
+
+name.split("").forEach((letter,i)=>{
+const span=document.createElement("span");
+span.textContent=letter;
+span.style.animationDelay=(i*0.2)+"s";
+container.appendChild(span);
+});
+
+/* Start (for mobile audio) */
+function startExperience(){
+document.querySelector(".start").style.display="none";
+document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
